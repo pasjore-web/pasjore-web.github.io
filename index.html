@@ -316,6 +316,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Paslaugos</h2>
+        <div class="loader" aria-hidden="true"></div>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -476,35 +477,80 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+            <!-- 11 LD: nauja kontaktų forma. novalidate - išjungia naršyklės
+                 standartinius pranešimus, nes tikriname patys custom.js faile -->
+            <form id="cv-forma" class="cv-forma" novalidate data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-3">
 
+                <!-- a. Vardas -->
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <label for="vardas">Vardas *</label>
+                  <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Vardenis" required>
+                  <div class="klaida" id="klaida-vardas"></div>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <!-- b. Pavardė -->
+                <div class="col-md-6">
+                  <label for="pavarde">Pavardė *</label>
+                  <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Pavardenis" required>
+                  <div class="klaida" id="klaida-pavarde"></div>
                 </div>
 
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                <!-- c. El. paštas -->
+                <div class="col-md-6">
+                  <label for="el_pastas">El. paštas *</label>
+                  <input type="email" id="el_pastas" name="el_pastas" class="form-control" placeholder="vardenis@pastas.lt" required>
+                  <div class="klaida" id="klaida-el_pastas"></div>
                 </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                <!-- d. Telefono numeris -->
+                <div class="col-md-6">
+                  <label for="telefonas">Telefono numeris *</label>
+                  <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" maxlength="14" required>
+                  <div class="klaida" id="klaida-telefonas"></div>
                 </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                <!-- e. Adresas -->
+                <div class="col-12">
+                  <label for="adresas">Adresas *</label>
+                  <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Gatvė, namo nr., miestas" required>
+                  <div class="klaida" id="klaida-adresas"></div>
+                </div>
 
-                  <button type="submit">Send Message</button>
+                <!-- f. 3 vertinimo klausimai (1–10) -->
+                <div class="col-12">
+                  <h4 class="klausimu-antraste">Įvertinkite nuo 1 iki 10</h4>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="klausimas1">Kaip vertinate svetainės dizainą? *</label>
+                  <input type="number" id="klausimas1" name="klausimas1" class="form-control" min="1" max="10" placeholder="1–10" required>
+                  <div class="klaida" id="klaida-klausimas1"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="klausimas2">Kaip vertinate svetainės turinį? *</label>
+                  <input type="number" id="klausimas2" name="klausimas2" class="form-control" min="1" max="10" placeholder="1–10" required>
+                  <div class="klaida" id="klaida-klausimas2"></div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="klausimas3">Ar rekomenduotumėte mane? *</label>
+                  <input type="number" id="klausimas3" name="klausimas3" class="form-control" min="1" max="10" placeholder="1–10" required>
+                  <div class="klaida" id="klaida-klausimas3"></div>
+                </div>
+
+                <!-- g. Mygtukai -->
+                <div class="col-12 text-center">
+                  <button type="submit" id="siusti" class="mygtukas-siusti" disabled>Siųsti</button>
+                  <button type="button" id="isvalyti" class="mygtukas-isvalyti">Išvalyti</button>
                 </div>
 
               </div>
             </form>
+
+            <!-- Čia JavaScript parodys pateiktus duomenis ir vidurkį -->
+            <div id="rezultatai" class="rezultatai"></div>
           </div><!-- End Contact Form -->
 
         </div>
@@ -561,6 +607,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
