@@ -505,3 +505,118 @@ a:hover {
     animation: none !important;
   }
 }
+/* 
+   11 LABORATORINIS */
+
+/* Laukų pavadinimai virš laukelių */
+.cv-forma label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #222222;
+}
+
+/* Visi įvedimo laukeliai */
+.cv-forma .form-control {
+  font-size: 15px;
+  padding: 10px 14px;
+  border: 1px solid #c0c0c0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Laukelis, kuriame rašoma */
+.cv-forma .form-control:focus {
+  border-color: #1a1a1a;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+
+.cv-forma .form-control.netinkamas {
+  border: 2px solid #dc3545;
+}
+
+
+.cv-forma .form-control.tinkamas {
+  border: 2px solid #198754;
+}
+
+/* Klaidos tekstas po lauku */
+.cv-forma .klaida {
+  min-height: 20px;                     
+  margin-top: 4px;
+  font-size: 13px;
+  color: #dc3545;
+}
+
+/* „Įvertinkite nuo 1 iki 10“ antraštė */
+.cv-forma .klausimu-antraste {
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+
+/* Mygtukas „Siųsti“ */
+.cv-forma .mygtukas-siusti {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 2px solid #1a1a1a;
+  padding: 10px 34px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin: 10px 6px 0;
+  transition: 0.3s;
+}
+
+.cv-forma .mygtukas-siusti:hover:not(:disabled) {
+  background: #4a4a4a;
+  border-color: #4a4a4a;
+}
+
+/* Neaktyvus mygtukas - pilkas, negalima paspausti */
+.cv-forma .mygtukas-siusti:disabled {
+  background: #c0c0c0;
+  border-color: #c0c0c0;
+  color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+/* Mygtukas „Išvalyti“ */
+.cv-forma .mygtukas-isvalyti {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+  padding: 10px 34px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin: 10px 6px 0;
+  transition: 0.3s;
+}
+
+.cv-forma .mygtukas-isvalyti:hover {
+  background: #ececec;
+}
+
+/* Rezultatų blokas po forma */
+.rezultatai:not(:empty) {
+  margin-top: 25px;
+  padding: 20px 25px;
+  background: #ffffff;
+  border-left: 4px solid #1a1a1a;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.rezultatai p {
+  margin: 0 0 6px;
+}
+
+/* Vidurkio eilutė - paryškinta */
+.rezultatai .vidurkis {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dcdcdc;
+  font-weight: 700;
+  font-size: 18px;
+  color: #111111;
+}
