@@ -49,6 +49,7 @@
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Projektai</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
+        <li><a href="#kompetencijos"><i class="bi bi-trophy navicon"></i><span>Kompetencijos</span></a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Kontaktai</span></a></li>
       </ul>
     </nav>
@@ -436,7 +437,85 @@
       </div>
 
     </section><!-- /Services Section -->
+    <!-- Kompetencijų Section (12 LD) -->
+    <section id="kompetencijos" class="kompetencijos section">
 
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kompetencijos</h2>
+        <p>Mano įgūdžių pažanga – keiskite įgūdžių būsenas ir stebėkite, kaip auga patirtis</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <!-- Profilis: ikonėlė, XP, lygis, rangas, progreso juosta, statistika -->
+        <div class="row gy-4 align-items-center profilis">
+
+          <div class="col-lg-3 text-center">
+            <img id="avataras" class="avataras" src="assets/img/avataras-1.svg" alt="Mano personažas – 1 lygis">
+          </div>
+
+          <div class="col-lg-9">
+            <div class="lygio-info">
+              <span id="lygis" class="lygis">1 lygis</span>
+              <span id="rangas" class="rangas">Pradedantysis</span>
+              <span id="xp-suma" class="xp-suma">0 XP</span>
+            </div>
+
+            <!-- Progreso juosta iki kito lygio -->
+            <div class="xp-juosta">
+              <div id="xp-progresas" class="xp-progresas"></div>
+            </div>
+            <p id="xp-tekstas" class="xp-tekstas"></p>
+
+            <!-- Statistika -->
+            <div class="statistika">
+              <div class="statistikos-blokas">
+                <span id="stat-viso" class="stat-skaicius">0</span>
+                <span class="stat-pavadinimas">Iš viso įgūdžių</span>
+              </div>
+              <div class="statistikos-blokas">
+                <span id="stat-atlikta" class="stat-skaicius">0</span>
+                <span class="stat-pavadinimas">Atlikta</span>
+              </div>
+              <div class="statistikos-blokas">
+                <span id="stat-procentas" class="stat-skaicius">0%</span>
+                <span class="stat-pavadinimas">Atlikta procentais</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Įgūdžių progreso lenta (Kanban). Korteles į šiuos stulpelius sudeda JavaScript -->
+        <div class="row gy-4 kanban">
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h3><i class="bi bi-calendar3"></i> Planuojama</h3>
+              <div id="stulpelis-planuojama" class="korteles"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h3><i class="bi bi-book"></i> Mokomasi</h3>
+              <div id="stulpelis-mokomasi" class="korteles"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h3><i class="bi bi-check-circle"></i> Atlikta</h3>
+              <div id="stulpelis-atlikta" class="korteles"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasiekimai (papildoma dalis). Korteles sukuria JavaScript -->
+        <h3 class="pasiekimu-antraste">Pasiekimai</h3>
+        <div id="pasiekimai" class="row gy-3 pasiekimai"></div>
+
+      </div>
+
+    </section><!-- /Kompetencijų Section -->
     <!-- Contact Section -->
     <section id="contact" class="contact section">
 
